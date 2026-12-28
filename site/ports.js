@@ -25,7 +25,7 @@ export function fill(text, asked = new Set()) {
 }
 
 const number = (s, what) => {
-  if (!/^\d+$/.test(s) || Number(s) > 65535) throw new Bad(`“${s}” is not a port${what ? ` (${what})` : ""}`);
+  if (!/^\+?\d+$/.test(s) || Number(s) > 65535) throw new Bad(`“${s}” is not a port${what ? ` (${what})` : ""}`);
   return Number(s);
 };
 function range(s) {
@@ -105,7 +105,11 @@ export function read(source) {
         } catch (e) { if (e instanceof Bad) throw new Bad(`${service}: ${e.message}`); throw e; }
       }
       if (mode === "host") { inside.push({ service, image, host: true, ports: mine }); continue; }
-      for (const p of mine) open.push({ service, image, ...p });
+      const seen = new Set(); // Compose keeps one of two equal entries
+      for (const p of mine) {
+        const id = [p.ip, p.published, p.target, p.protocol].join(" ");
+        if (!seen.has(id)) { seen.add(id); open.push({ service, image, ...p }); }
+      }
       if (!mine.length) inside.push({ service, image, host: false, ports: [] });
       if (s.extends) notes.push(`${service} takes settings from another place (extends). Ports from there are not seen here.`);
     }
