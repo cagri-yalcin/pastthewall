@@ -58,6 +58,7 @@ Every push does both again with new files.
 - Ports from `extends`, `include` and second files are not seen, see above for `docker compose config`.
 - Variables count as not set, so the default in `${PORT:-8080}` is taken.
 - What a port is, is guessed from its number.
+- A port with a plus sign (`+80`) is accepted by Compose in some places and refused in others. Nobody writes that, so it is left out of the test.
 
 ## Before this
 

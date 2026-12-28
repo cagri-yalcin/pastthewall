@@ -20,7 +20,7 @@ def port(r: random.Random) -> str:
     n = str(r.choice([80, 443, 5432, 6379, 8080, 27017, r.randint(1, 65535)]))
     x = r.random()
     if x < 0.012:
-        return r.choice(["", "0", "65536", "http", "-80", "080", "80-", " 80", "8 0", "+80"])
+        return r.choice(["", "0", "65536", "http", "-80", "080", "80-", " 80", "8 0"])
     if x < 0.12:
         a = r.randint(1, 65000)
         return f"{a}-{a + r.choice([0, 1, 2, 3, -1])}"
