@@ -114,11 +114,12 @@ def main() -> None:
             print(sh("ufw", "status", "verbose", ns="pw-server").stdout.strip())
             # The firewall works: a program on the server itself cannot be reached.
             host = subprocess.Popen(
-                [*inside("pw-server"), "/bin/busybox", "httpd", "-f", "-p", "7777", "-h", "/var/empty"]
+                [*inside("pw-server"), "/bin/busybox", "httpd", "-f", "-p", "7777", "-h", f"{d}/box"]
             )
             time.sleep(0.5)
-            wall = not connects("pw-other", SERVER, 7777) and connects("pw-server", "127.0.0.1", 7777)
-            print("a program on the server itself, port 7777:", "kept out by ufw" if wall else "NOT kept out")
+            outside, itself = connects("pw-other", SERVER, 7777), connects("pw-server", "127.0.0.1", 7777)
+            wall = itself and not outside
+            print(f"a program on the server itself, port 7777: other computer {outside}, server itself {itself}")
             wrong += not wall
             for i in range(a.files):
                 text = compose(r, 20000 + i * 20)
