@@ -1,6 +1,6 @@
 {
   "name": "pastthewall",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Which ports of a Compose file can the whole internet reach, even with ufw on?",
   "type": "module",
   "bin": { "pastthewall": "bin/pastthewall.mjs" },

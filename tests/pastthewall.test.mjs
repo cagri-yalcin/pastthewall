@@ -60,6 +60,7 @@ test("which ones need a look", () => {
 test("the command line", () => {
   const bad = run(file('"5432:5432"'));
   assert.equal(bad.status, 1);
+  assert.ok(!bad.stdout.includes("?"), bad.stdout);
   assert.match(bad.stdout, /1 port goes past[^]*PostgreSQL[^]*"127\.0\.0\.1:5432:5432"/);
   assert.equal(run(file('"5432:5432"'), "--allow", "5432").status, 0);
   assert.equal(run(file('"80:80"')).status, 0);

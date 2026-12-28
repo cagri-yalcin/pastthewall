@@ -15,7 +15,7 @@ const HELP = `pastthewall [file]      which ports of a Compose file can everybod
 
 Nothing is started or changed. Exit code: 0 fine, 1 other ports go past the firewall, 2 could not run`;
 
-const clean = (t) => t.replace(/[\p{Cc}\p{Cf}]/gu, "?");
+const clean = (t) => t.replace(/[\p{Cc}\p{Cf}]/gu, (c) => (c === "\n" ? c : "?"));
 class Stop extends Error {}
 
 try {
