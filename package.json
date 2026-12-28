@@ -1,0 +1,14 @@
+{
+  "name": "pastthewall",
+  "version": "0.1.0",
+  "description": "Which ports of a Compose file can the whole internet reach, even with ufw on?",
+  "type": "module",
+  "bin": { "pastthewall": "bin/pastthewall.mjs" },
+  "files": ["bin", "site/ports.js", "site/words.js", "site/yaml.js", "site/yaml.LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "repository": "github:cagri-yalcin/pastthewall",
+  "author": "İbrahim Çağrı Yalçın",
+  "license": "MIT",
+  "private": true
+}

@@ -1,0 +1,33 @@
+@font-face { font-family: "Familjen"; src: url(fonts/familjen.woff2) format("woff2"); font-weight: 400 700; font-display: swap }
+@font-face { font-family: "Red Hat Mono"; src: url(fonts/redhat-mono.woff2) format("woff2"); font-weight: 300 700; font-display: swap }
+
+:root { --sky: #8fdbe0; --ink: #052a33; --card: #fff; --brick: #a3341f; --in: #d3f1f2; --mono: "Red Hat Mono", Consolas, monospace }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 400 1.12rem/1.5 "Familjen", system-ui, sans-serif }
+main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; overflow-wrap: anywhere }
+h1 { font-size: clamp(2.3rem, 6.2vw, 4.9rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; margin: 2.6rem 0 1.1rem; max-width: 17ch; text-wrap: balance; overflow-wrap: normal }
+h2 { font-size: 2rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .7rem }
+h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.2; margin: 0 0 .8rem }
+p { max-width: 64ch; margin: 0 0 1rem }
+.lead { font-size: 1.3rem; max-width: 56ch }
+code, textarea, del, ins { font-family: var(--mono) } code { font-size: .9em }
+a { color: inherit; text-underline-offset: .2em }
+label { font-weight: 700; font-size: 1.3rem }
+section { margin-top: 3.4rem }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+.ask { margin-top: 2rem }
+textarea { display: block; width: 100%; margin: .35rem 0 .5rem; padding: .8rem 1rem; font-size: .98rem; line-height: 1.5; border: 3px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); resize: vertical }
+
+#answer { font-size: clamp(2rem, 4.8vw, 3.4rem); letter-spacing: -.03em; line-height: 1.05 } #more:empty { display: none }
+#wall { display: grid; grid-template-columns: 1fr 5.6rem 1fr; margin-top: 1.4rem; align-items: stretch }
+#past { background: var(--card); padding: 1.3rem 1.5rem 1.4rem } #behind { background: var(--in); padding: 1.3rem 1.5rem 1.4rem }
+/* a brick wall, one small picture repeated */
+#bricks { min-height: 3.6rem; background-color: var(--brick); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='48'%3E%3Cpath d='M0 1.5h45M0 25.5h45M12 0v24M34 24v24' stroke='%23efcdbf' stroke-width='3'/%3E%3C/svg%3E"); background-size: 45px 48px; background-position: 0 0; background-repeat: repeat }
+#wall ul { list-style: none; margin: 0; padding: 0 } #wall li { margin-bottom: .8rem } #wall b { display: block; font-size: 1.2rem } #wall span { display: block; line-height: 1.35 } #wall p { margin: 0 }
+#wall .bad b { color: #a3190f }
+#lines { margin: 0 0 1rem } #lines div { display: grid; grid-template-columns: 9rem 1fr; gap: 0 1rem; background: var(--card); padding: .6rem 1rem; margin-bottom: .3rem } #lines dt { font-size: 1.12rem } #lines dd { margin: 0 }
+del { color: #a3190f; margin-right: 1rem } ins { text-decoration: none; font-weight: 700 }
+.facts dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin: 0 } dt { font-weight: 700; font-size: 1.25rem } dd { margin: .1rem 0 0 }
+footer { margin-top: 3rem; padding-bottom: 2.5rem }
+@media (max-width: 48rem) { main, footer { padding: 0 1rem } h1 { margin-top: 1.7rem } #wall { grid-template-columns: 1fr } .facts dl { grid-template-columns: 1fr } #lines div { grid-template-columns: 1fr } }

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PastTheWall: which Docker ports ignore your firewall?</title>
+<meta name="description" content="Paste a docker-compose.yml and see which ports the whole internet can reach, even with ufw on. Checked with a real Docker and a real firewall.">
+<meta property="og:title" content="Your firewall says no. Docker opens the port anyway.">
+<meta property="og:description" content="Paste a docker-compose.yml and see which ports go past ufw.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/pastthewall/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/pastthewall/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 2h7v3H0zM9 2h7v3H9zM0 6.5h3v3H0zM13 6.5h3v3h-3zM0 11h7v3H0zM9 11h7v3H9z' fill='%23a3341f'/%3E%3Cpath d='M4 8h8' stroke='%23052a33' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Your firewall says no. Docker opens the port anyway.</h1>
+  <p class="lead">On a Linux server, <code>ufw</code> can block everything from outside. A line like <code>"5432:5432"</code> in a Compose file still lets the whole internet in, and <code>ufw status</code> does not show it.</p>
+
+  <div class="ask">
+    <label for="file">Your docker-compose.yml</label>
+    <textarea id="file" rows="15" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="stay"></textarea>
+    <p id="stay">It stays in this page and is sent nowhere.</p>
+  </div>
+  <noscript><p>This page works the answer out in your browser and needs JavaScript for it.</p></noscript>
+
+  <section aria-labelledby="answer">
+    <div aria-live="polite"><h2 id="answer"></h2><p id="more"></p></div>
+    <div id="wall">
+      <div id="past"></div>
+      <div id="bricks" aria-hidden="true"></div>
+      <div id="behind"></div>
+    </div>
+  </section>
+
+  <section id="fix" aria-labelledby="fixing">
+    <h2 id="fixing">What to write instead</h2>
+    <p>With <code>127.0.0.1:</code> in front, only the server itself reaches the port. That is enough for a proxy such as nginx on the same server, and for you with <code>ssh -L</code>.</p>
+    <dl id="lines"></dl>
+    <p>Containers of the same Compose file do not need the line at all. They reach each other by name, like <code>db:5432</code>.</p>
+  </section>
+
+  <section class="facts" aria-labelledby="know">
+    <h2 id="know">Why this happens</h2>
+    <dl>
+      <div><dt>Docker is first in line</dt><dd>For a published port, Docker tells the Linux kernel to send the traffic on to the container. That happens before the rules of <code>ufw</code> are asked.</dd></div>
+      <div><dt>No address means every address</dt><dd><code>"8080:80"</code> is short for <code>"0.0.0.0:8080:80"</code>. It is open on every network that the server is in.</dd></div>
+      <div><dt>expose opens nothing</dt><dd><code>expose</code> is only a note for people who read the file. Only <code>ports</code> opens the way from outside.</dd></div>
+      <div><dt>A firewall outside still helps</dt><dd>The one that your hosting company offers stands before the server. Docker cannot change it.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it knows</h2>
+    <p>A real Docker ran random Compose files behind a real <code>ufw</code> that blocks everything from outside. A second computer then tried every port. This page has to say the same. How the lines are read was compared with <code>docker compose config</code>.</p>
+    <p>It does not see your server: a firewall at the hosting company, rules that you wrote for Docker yourself, or a second Compose file. The <a href="https://github.com/cagri-yalcin/pastthewall">command line version</a> can stop a build.</p>
+  </section>
+</main>
+<footer><p>By <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>, developed with Claude (AI). MIT licence.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
